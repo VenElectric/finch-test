@@ -1,0 +1,20 @@
+services:
+  finch-server:
+    build: 
+      context: ./server
+    ports:
+      - 8080:8080
+    networks:
+      - back-end
+  finch-client:
+    build: 
+      context: ./client
+    ports:
+      - 3000:3000
+    networks:
+      - front-end
+      - back-end
+
+networks:
+  front-end: {}
+  back-end: {}
